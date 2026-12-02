@@ -41,6 +41,10 @@ function ContactActions() {
           카카오톡 링크 입력 예정
         </span>
       )}
+
+      <span className="email-link contact-email">
+        카카오톡 ID: QC03 (주성준)
+      </span>
     </div>
   )
 }
