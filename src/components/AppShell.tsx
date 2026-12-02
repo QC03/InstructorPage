@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { siteContent } from '../content/site'
 
 const links = [
   { to: '/', label: '홈' },
   { to: '/pricing', label: '수업 안내' },
-  { to: '/contact', label: '문의하기' },
   { to: '/contact#reviews', label: '후기 보기' },
+  { to: '/contact', label: '문의하기' },
 ]
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -100,13 +100,6 @@ export function AppShell({ children }: { children: ReactNode }) {
             {links.map((link) => (
               <NavItem key={link.to} {...link} active={activeNav === getNavKey(link.to)} />
             ))}
-            {siteContent.kakaoUrl ? (
-              <a className="nav-link side-contact" href={siteContent.kakaoUrl} target="_blank" rel="noreferrer">
-                카카오톡으로 문의 <ArrowUpRight size={16} />
-              </a>
-            ) : (
-              <span className="nav-link side-contact is-disabled">카카오톡 링크 준비 중</span>
-            )}
           </aside>
         </div>
         <button ref={triggerRef} className="menu-trigger" type="button" aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen((open) => !open)}>
@@ -120,18 +113,11 @@ export function AppShell({ children }: { children: ReactNode }) {
         {links.map((link) => (
           <NavItem key={link.to} {...link} mobile active={activeNav === getNavKey(link.to)} />
         ))}
-        {siteContent.kakaoUrl ? (
-          <a className="nav-link mobile-nav-link side-contact" href={siteContent.kakaoUrl} target="_blank" rel="noreferrer">
-            카카오톡으로 문의 <ArrowUpRight size={16} />
-          </a>
-        ) : (
-          <span className="nav-link mobile-nav-link side-contact is-disabled">카카오톡 링크 준비 중</span>
-        )}
       </aside>
       <main>{children}</main>
       <footer className="site-footer">
         <span>{siteContent.brand} / {siteContent.season}</span>
-        {siteContent.phone ? <a href={`mailto:${siteContent.phone}`}>{siteContent.phone}</a> : <span>연락처 입력 예정</span>}
+        {siteContent.phone ? <a href={`tel:${siteContent.phone}`}>{siteContent.phone}</a> : <span>연락처 입력 예정</span>}
         <span>{siteContent.location}</span>
       </footer>
     </div>
